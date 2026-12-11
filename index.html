@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Rian's Evil Portals — a curated archive of over 500 captive portal HTML templates for Marauder and similar firmware."
+      content="Rian's Evil Portals — a curated archive of 500+ captive portal HTML templates for Marauder and similar firmware, with live in-page previews."
     />
     <title>Rian's Evil Portals</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
   </head>
   <body>
     <div class="background-glow glow-one"></div>
@@ -31,86 +31,32 @@
         </div>
         <nav class="site-nav" aria-label="Main navigation">
           <a href="#discover" id="discoverLink">Discover</a>
-          <a href="#categories" id="categoriesLink">Categories</a>
+          <a href="#categories" id="categoriesLink">Browse</a>
           <a href="https://github.com/rianhanft/Rians_Evil_Portals_For_Marauder" target="_blank" rel="noreferrer">GitHub ↗</a>
         </nav>
       </header>
 
       <main>
+        <div class="masthead">
+          <img src="assets/banner.png" alt="Rian's Evil Portals — for ESP32 Marauder" />
+        </div>
         <section class="hero" id="discover">
           <div class="hero-copy">
             <span class="eyebrow">Portal discovery</span>
-            <h1>Find the right portal, faster.</h1>
+            <h1>Preview every portal before you flash it.</h1>
             <p>
-              Browse 500+ captive portals for Marauder and similar firmware, with filters and a quick look at each category.
+              Browse 500+ captive portal templates for Marauder and similar firmware. Pick a category,
+              click a portal, and see it render live — right here, no downloads.
             </p>
             <div class="hero-actions">
-              <a class="primary-btn" href="#categories">Browse archive</a>
-              <a class="secondary-btn" href="https://github.com/rianhanft/Rians_Evil_Portals_For_Marauder" target="_blank" rel="noreferrer">Open GitHub repo</a>
+              <a class="primary-btn" href="#categories">Browse the archive</a>
+              <a class="secondary-btn" href="https://github.com/rianhanft/Rians_Evil_Portals_For_Marauder" target="_blank" rel="noreferrer">Open GitHub repo ↗</a>
             </div>
             <ul class="hero-meta" aria-label="Portal highlights">
               <li>500+ HTML portals</li>
-              <li>Multiple categories</li>
+              <li>Live previews</li>
               <li>Ready for Marauder</li>
             </ul>
-          </div>
-
-          <div class="hero-visual" id="featured">
-            <div class="visual-frame">
-              <img
-                src="assets/banner.png"
-                alt="Rian's Evil Portals header banner"
-              />
-            </div>
-          </div>
-        </section>
-
-        <section class="archive-panel" id="categories" aria-labelledby="archiveHeading">
-          <div class="toolbar">
-            <form id="searchForm">
-              <label for="searchInput" class="search-label">Search portals</label>
-              <div class="search-row">
-                <input id="searchInput" type="search" placeholder="Search by category or portal name..." />
-                <button type="submit">Search archive</button>
-                <button id="randomPortalBtn" type="button" class="secondary-btn">Random portal</button>
-              </div>
-            </form>
-            <div class="filter-row" aria-label="Category filters">
-              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All portals</button>
-              <button type="button" class="filter-btn" data-filter="airport" aria-pressed="false">Airports</button>
-              <button type="button" class="filter-btn" data-filter="hotel" aria-pressed="false">Hotels</button>
-              <button type="button" class="filter-btn" data-filter="restaurant" aria-pressed="false">Restaurants</button>
-              <button type="button" class="filter-btn" data-filter="coffee" aria-pressed="false">Coffee shops</button>
-              <label for="categoryFilter" class="visually-hidden">More category filters</label>
-              <select id="categoryFilter" aria-label="More category filters">
-                <option value="">More filters</option>
-              </select>
-            </div>
-            <p id="finderStatus" class="finder-status" role="status" aria-live="polite"></p>
-          </div>
-
-          <div class="archive-heading">
-            <div>
-              <span class="section-kicker">Explore the collection</span>
-              <h2 id="archiveHeading">Browse portals</h2>
-            </div>
-            <label for="sortOrder">Sort:
-              <select id="sortOrder">
-                <option value="asc">Name A–Z</option>
-                <option value="desc">Name Z–A</option>
-                <option value="count">Most portals</option>
-              </select>
-            </label>
-          </div>
-          <div class="finder-layout">
-            <div id="categoryGrid" class="category-grid" aria-live="polite"></div>
-            <aside class="quick-preview" aria-labelledby="quickPreviewHeading">
-              <span class="section-kicker">Quick preview</span>
-              <div id="quickPreview" aria-live="polite">
-                <h3 id="quickPreviewHeading">Choose a category</h3>
-                <p>Select Preview to see its portals here.</p>
-              </div>
-            </aside>
           </div>
         </section>
 
@@ -124,56 +70,88 @@
             <strong id="categoryCount">Loading…</strong>
           </article>
           <article class="stat-card">
-            <span class="label">Formats</span>
+            <span class="label">Format</span>
             <strong>HTML</strong>
           </article>
         </section>
 
-        <section class="preview-showcase" aria-labelledby="preview-heading">
-          <div class="section-heading">
-            <span class="section-kicker">Preview</span>
-            <h2 id="preview-heading">What these portals look like</h2>
+        <section class="archive-panel" id="categories" aria-labelledby="archiveHeading">
+          <div class="toolbar">
+            <form id="searchForm">
+              <label for="searchInput" class="search-label">Search portals</label>
+              <div class="search-row">
+                <input id="searchInput" type="search" placeholder="Search by category or portal name..." />
+                <button type="submit">Search</button>
+                <button id="randomPortalBtn" type="button" class="secondary-btn">🎲 Random</button>
+              </div>
+            </form>
+            <div class="filter-row" aria-label="Category filters">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-filter="airport" aria-pressed="false">Airports</button>
+              <button type="button" class="filter-btn" data-filter="hotel" aria-pressed="false">Hotels</button>
+              <button type="button" class="filter-btn" data-filter="restaurant" aria-pressed="false">Restaurants</button>
+              <button type="button" class="filter-btn" data-filter="coffee" aria-pressed="false">Coffee</button>
+              <label for="categoryFilter" class="visually-hidden">More category filters</label>
+              <select id="categoryFilter" aria-label="More category filters">
+                <option value="">More filters</option>
+              </select>
+            </div>
+            <p id="finderStatus" class="finder-status" role="status" aria-live="polite"></p>
           </div>
 
-          <div class="preview-grid">
-            <article class="preview-card">
-              <div class="preview-image-wrap">
-                <img
-                  src="assets/preview-restaurant.jpg"
-                  alt="Example portal preview 1"
-                />
-              </div>
-              <div class="preview-copy">
-                <h3>Common Restaurant Portals</h3>
-                <p>Modern captive portal layout with a polished login interface and layered overlays.</p>
-              </div>
-            </article>
+          <div class="archive-heading">
+            <div>
+              <span class="section-kicker">Explore the collection</span>
+              <h2 id="archiveHeading">Browse &amp; preview</h2>
+            </div>
+            <label for="sortOrder">Sort:
+              <select id="sortOrder">
+                <option value="asc">Name A–Z</option>
+                <option value="desc">Name Z–A</option>
+                <option value="count">Most portals</option>
+              </select>
+            </label>
+          </div>
 
-            <article class="preview-card">
-              <div class="preview-image-wrap">
-                <img
-                  src="assets/preview-isp.jpg"
-                  alt="Example portal preview 2"
-                />
+          <div class="finder-layout">
+            <div id="categoryGrid" class="browser" aria-live="polite">
+              <div class="skeleton" aria-hidden="true">
+                <div class="row"></div><div class="row"></div><div class="row"></div>
+                <div class="row"></div><div class="row"></div>
               </div>
-              <div class="preview-copy">
-                <h3>Advanced ISP Portals</h3>
-                <p>Clean branding, higher-contrast form states, and mobile-friendly portal UI patterns.</p>
-              </div>
-            </article>
+            </div>
 
-            <article class="preview-card">
-              <div class="preview-image-wrap">
-                <img
-                  src="assets/preview-wifi.jpg"
-                  alt="Example portal preview 3"
-                />
+            <section class="preview-pane" id="previewPane" aria-label="Portal preview">
+              <div class="preview-top">
+                <span class="dot" aria-hidden="true"></span>
+                <div class="preview-titles">
+                  <h3 class="preview-title" id="previewTitle">No portal selected</h3>
+                  <span class="preview-sub" id="previewSub">Live preview</span>
+                </div>
+                <button class="preview-close" id="previewClose" type="button" aria-label="Close preview">×</button>
               </div>
-              <div class="preview-copy">
-                <h3>Public Wifi Portals</h3>
-                <p>Designed to feel realistic while staying lightweight and compatible with HTML-based firmware.</p>
+              <div class="preview-stage">
+                <div class="preview-empty" id="previewEmpty">
+                  <span class="big" aria-hidden="true">◎</span>
+                  <p>Click any portal on the left to render it here.</p>
+                </div>
+                <div class="preview-loading" id="previewLoading"><span class="spinner" aria-hidden="true"></span><p>Rendering preview…</p></div>
+                <iframe
+                  id="previewFrame"
+                  class="preview-frame"
+                  title="Portal preview"
+                  sandbox=""
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                  hidden
+                ></iframe>
               </div>
-            </article>
+              <div class="preview-foot">
+                <span class="preview-note">Static preview — scripts &amp; form submission are disabled.</span>
+                <a class="secondary-btn" id="previewGithub" href="#" target="_blank" rel="noreferrer" hidden>View on GitHub ↗</a>
+                <a class="secondary-btn" id="previewRaw" href="#" target="_blank" rel="noreferrer" hidden>Open raw ↗</a>
+              </div>
+            </section>
           </div>
         </section>
 
@@ -183,27 +161,16 @@
             <h2 id="project-heading">Explore MarauderBox</h2>
             <p>Enjoying the collection? Check out MarauderBox, a community firmware project for the Marauder V8. Check the project for device compatibility.</p>
           </div>
-          <a class="secondary-btn" href="https://github.com/rianhanft/MarauderBox" target="_blank" rel="noreferrer">Explore MarauderBox</a>
+          <a class="secondary-btn" href="https://github.com/rianhanft/MarauderBox" target="_blank" rel="noreferrer">Explore MarauderBox ↗</a>
         </section>
       </main>
 
       <footer class="site-footer" id="repo">
         <p>Rian's Evil Portals</p>
-        <a href="https://github.com/rianhanft/Rians_Evil_Portals_For_Marauder" target="_blank" rel="noreferrer">View repository</a>
+        <a href="https://github.com/rianhanft/Rians_Evil_Portals_For_Marauder" target="_blank" rel="noreferrer">View repository ↗</a>
       </footer>
     </div>
 
-    <template id="categoryTemplate">
-      <article class="category-card">
-        <span class="category-icon" aria-hidden="true"></span>
-        <div class="category-info">
-          <h3 class="category-name"></h3>
-          <span class="category-count"></span>
-        </div>
-        <button class="preview-btn" type="button">Preview →</button>
-      </article>
-    </template>
-
-    <script src="app.js?v=6"></script>
+    <script src="app.js?v=7"></script>
   </body>
 </html>
